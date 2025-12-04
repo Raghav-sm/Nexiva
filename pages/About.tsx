@@ -29,8 +29,9 @@ const About: React.FC = () => {
 
               <h1 className="text-5xl lg:text-7xl font-bold text-gray-900 mb-10 leading-none relative">
                 We Build <br />
-                <span className="text-brand-indigo">Digital Trust.</span>
-                <div className="absolute -bottom-6 left-0 w-24 lg:w-32 h-1.5 bg-brand-indigo"></div>
+                <span className="text-brand-indigo">Digital Trust</span>
+                <span>.</span>
+                <div className="absolute -bottom-6 left-0 w-24 lg:w-32 h-1.5 bg-black"></div>
               </h1>
 
               <div className="flex gap-6 relative">

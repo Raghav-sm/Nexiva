@@ -21,8 +21,6 @@ const Footer: React.FC = () => {
         <div className="absolute top-0 left-0 w-full h-full bg-[linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] bg-[size:3rem_3rem]"></div>
       </div>
 
-      {/* [REMOVED] Decorative Top Node (Vertical line) */}
-
       <Container className="relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 mb-16">
           {/* Brand Column (Span 4) */}
@@ -75,22 +73,14 @@ const Footer: React.FC = () => {
                   >
                     <span className="w-0 group-hover:w-2 transition-all duration-300 h-px bg-brand-indigo"></span>
                     {item.label}
+                    {item.label === "Careers" && (
+                      <span className="text-[9px] font-bold bg-gray-800 text-gray-300 border border-gray-700 px-1.5 py-0.5 uppercase tracking-wide ml-2">
+                        Hiring
+                      </span>
+                    )}
                   </NavLink>
                 </li>
               ))}
-              <li>
-                <a
-                  href="#"
-                  className="text-gray-400 hover:text-brand-indigo transition-colors text-sm font-medium flex items-center gap-2 group"
-                >
-                  {/* Added this span to match the alignment of the items above */}
-                  <span className="w-0 group-hover:w-2 transition-all duration-300 h-px bg-brand-indigo"></span>
-                  Careers{" "}
-                  <span className="text-[10px] font-bold bg-gray-800 text-gray-300 border border-gray-700 px-1.5 py-0.5 uppercase tracking-wide">
-                    Hiring
-                  </span>
-                </a>
-              </li>
             </ul>
           </div>
 
@@ -156,7 +146,6 @@ const Footer: React.FC = () => {
         </div>
 
         {/* Footer Bottom Bar */}
-        {/* Removed 'border-t border-gray-800' from the className below */}
         <div className="pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
           <div className="text-gray-400">
             &copy; {new Date().getFullYear()} {COMPANY_NAME}. All rights

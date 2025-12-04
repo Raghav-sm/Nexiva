@@ -8,6 +8,7 @@ import {
   Cpu,
   Code,
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import Container from "../components/common/Container";
 import Reveal from "../components/common/Reveal";
 import Button from "../components/common/Button";
@@ -25,6 +26,7 @@ const SquareNode = () => (
 );
 
 const Services: React.FC = () => {
+  const navigate = useNavigate();
   return (
     <div className="pt-32 pb-24 bg-white relative overflow-hidden">
       {/* --- GLOBAL BACKGROUND & STRUCTURE LAYERS (Matches About Page) --- */}
@@ -54,10 +56,11 @@ const Services: React.FC = () => {
             <div className="relative mb-10">
               <h1 className="text-5xl lg:text-7xl font-bold text-gray-900 tracking-tight leading-none relative z-10">
                 Engineering the <br />
-                <span className="text-brand-indigo">Future of Enterprise.</span>
+                <span className="text-brand-indigo">Future of Enterprise</span>
+                <span>.</span>
               </h1>
               {/* Blue Underline */}
-              <div className="absolute -bottom-6 left-0 w-32 h-1.5 bg-brand-indigo"></div>
+              <div className="absolute -bottom-6 left-0 w-32 h-1.5 bg-black"></div>
             </div>
 
             {/* Architectural Paragraph */}
@@ -287,7 +290,7 @@ const Services: React.FC = () => {
 
                         <Button
                           className="bg-brand-indigo text-white border-none rounded-none px-8 py-4 font-bold tracking-widest uppercase relative z-10 hover:bg-brand-indigo/95 transition-colors"
-                          onClick={() => (window.location.hash = "#/contact")}
+                          onClick={() => navigate(`/services/${service.id}`)}
                         >
                           Explore Solution{" "}
                           <ArrowRight size={16} className="ml-2" />

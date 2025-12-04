@@ -45,7 +45,7 @@ const Contact: React.FC = () => {
 
                 <div className="mb-12 relative">
                   <span className="font-mono text-xs text-brand-indigo font-bold tracking-widest uppercase bg-indigo-50 px-2 py-1">
-                    // Contact_Module
+                    // Contact
                   </span>
                   <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 leading-tight mt-6">
                     Start the <br />

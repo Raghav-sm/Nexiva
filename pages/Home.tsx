@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowRight, Server, MapPin } from "lucide-react";
+import { ArrowRight, Server } from "lucide-react";
 import Container from "../components/common/Container";
 import Button from "../components/common/Button";
 import Reveal from "../components/common/Reveal";
@@ -24,22 +24,24 @@ const Home: React.FC = () => {
       </div>
 
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center pt-20">
-        <Container className="relative z-10 pt-10">
+      {/* FIX 1: Removed min-h-screen/items-center on mobile to remove the huge gap. 
+          Used pt-32 to position it nicely below navbar on mobile. */}
+      <section className="relative pt-32 pb-20 lg:pt-20 lg:min-h-screen lg:flex lg:items-center">
+        <Container className="relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
             {/* Left Content */}
             <div className="lg:col-span-7">
               <Reveal>
-                <div className="flex items-center gap-4 mb-8">
-                  <div className="w-12 h-px bg-brand-indigo"></div>
-                  <span className="font-mono text-sm text-brand-indigo font-bold tracking-widest uppercase">
+                <div className="flex items-center gap-4 mb-6 lg:mb-8">
+                  <div className="w-8 lg:w-12 h-px bg-brand-indigo"></div>
+                  <span className="font-mono text-xs lg:text-sm text-brand-indigo font-bold tracking-widest uppercase">
                     // Next Gen IT Solutions
                   </span>
                 </div>
               </Reveal>
 
               <Reveal delay={0.1}>
-                <h1 className="text-5xl lg:text-7xl font-bold text-gray-900 tracking-tight leading-[1.05] mb-8">
+                <h1 className="text-5xl lg:text-7xl font-bold text-gray-900 tracking-tight leading-[1.05] mb-6 lg:mb-8">
                   Innovating <br />
                   <span className="relative inline-block text-gray-900">
                     What Comes Next.
@@ -50,12 +52,12 @@ const Home: React.FC = () => {
               </Reveal>
 
               <Reveal delay={0.2}>
-                <div className="flex gap-6 mb-10 relative">
+                <div className="flex gap-6 mb-8 lg:mb-10 relative">
                   <div className="flex flex-col items-center mt-2">
                     <div className="w-3 h-3 bg-brand-indigo flex-shrink-0 relative z-10"></div>
                     <div className="w-px h-full bg-gray-400 mt-[-1px] opacity-60"></div>
                   </div>
-                  <p className="text-xl text-gray-600 leading-relaxed max-w-xl pb-4 relative z-10">
+                  <p className="text-lg lg:text-xl text-gray-600 leading-relaxed max-w-xl pb-4 relative z-10">
                     Nexiva partners with global enterprises to modernize
                     infrastructure, enhance security, and drive digital
                     acceleration through cutting-edge technology.
@@ -67,7 +69,7 @@ const Home: React.FC = () => {
                 <div className="flex flex-col sm:flex-row items-start gap-0 pl-9">
                   <Button
                     size="lg"
-                    className="rounded-none font-bold tracking-widest uppercase px-8 border-r border-white/20 bg-brand-indigo text-white hover:bg-brand-indigo/90"
+                    className="w-full sm:w-auto rounded-none font-bold tracking-widest uppercase px-8 border-r border-white/20 bg-brand-indigo text-white hover:bg-brand-indigo/90"
                     onClick={() => (window.location.hash = "#/services")}
                   >
                     Explore Services
@@ -75,7 +77,7 @@ const Home: React.FC = () => {
                   <Button
                     size="lg"
                     variant="outline"
-                    className="rounded-none font-bold tracking-widest uppercase px-8 border-l-0 bg-white hover:bg-gray-50 text-gray-900 border-gray-300"
+                    className="w-full sm:w-auto rounded-none font-bold tracking-widest uppercase px-8 border-l-0 bg-white hover:bg-gray-50 text-gray-900 border-gray-300 mt-4 sm:mt-0"
                     onClick={() => (window.location.hash = "#/contact")}
                   >
                     Contact Us
@@ -84,7 +86,7 @@ const Home: React.FC = () => {
               </Reveal>
             </div>
 
-            {/* Right Visual */}
+            {/* Right Visual (Hidden on Mobile) */}
             <div className="lg:col-span-5 relative hidden lg:block h-[600px]">
               <Reveal direction="left" delay={0.4} className="h-full w-full">
                 <div className="relative w-full h-full p-6">
@@ -142,19 +144,19 @@ const Home: React.FC = () => {
       </section>
 
       {/* Metrics Section */}
-      <section className="bg-white border-y border-gray-200 relative z-10">
+      <section className="bg-white relative z-10">
         <Container>
-          <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-gray-200 border-x border-gray-200">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-gray-200 border border-gray-200">
             {METRICS.map((metric, index) => (
               <Reveal
                 key={index}
                 delay={index * 0.1}
-                className="text-center py-16 px-4 hover:bg-gray-50 transition-colors duration-300 group"
+                className="bg-white text-center py-12 lg:py-16 px-4 hover:bg-gray-50 transition-colors duration-300 group"
               >
-                <div className="text-4xl lg:text-5xl font-bold text-gray-900 mb-2 tracking-tight group-hover:text-brand-indigo transition-colors">
+                <div className="text-3xl lg:text-5xl font-bold text-gray-900 mb-2 tracking-tight group-hover:text-brand-indigo transition-colors">
                   {metric.value}
                 </div>
-                <div className="text-xs font-mono uppercase tracking-widest text-gray-500">
+                <div className="text-[10px] lg:text-xs font-mono uppercase tracking-widest text-gray-500">
                   {metric.label}
                 </div>
               </Reveal>
@@ -164,10 +166,10 @@ const Home: React.FC = () => {
       </section>
 
       {/* Services Preview */}
-      <section className="pt-32 pb-16 bg-transparent relative z-10">
+      <section className="pt-24 lg:pt-32 pb-16 bg-transparent relative z-10">
         <Container>
-          <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-6">
-            <Reveal>
+          <div className="flex flex-col md:flex-row justify-between items-end mb-12 lg:mb-20 gap-6">
+            <Reveal className="w-full md:w-auto">
               <div className="flex items-center gap-4 mb-4">
                 <div className="w-8 h-px bg-brand-indigo"></div>
                 <span className="font-mono text-xs text-brand-indigo font-bold tracking-widest uppercase">
@@ -175,20 +177,25 @@ const Home: React.FC = () => {
                 </span>
               </div>
 
-              <div className="flex items-center">
-                <div className="relative">
+              {/* FIX 2: Visible Line and Square on Mobile */}
+              <div className="flex items-center w-full">
+                <div className="relative shrink-0">
                   <h2 className="text-3xl lg:text-5xl font-bold text-gray-900 relative z-10 whitespace-nowrap">
                     Tech Capabilities
                   </h2>
                   <div className="absolute -bottom-2 left-0 w-24 h-1.5 bg-brand-indigo"></div>
                 </div>
-                <div className="w-3 h-3 bg-brand-indigo mx-6 flex-shrink-0 relative z-10"></div>
-                <div className="h-px bg-gray-300 w-32 relative z-10"></div>
+
+                {/* Connector Node - Visible on Mobile now */}
+                <div className="w-2 h-2 lg:w-3 lg:h-3 bg-brand-indigo mx-4 lg:mx-6 flex-shrink-0 relative z-10"></div>
+
+                {/* Connector Line - Visible and stretches on Mobile */}
+                <div className="h-px bg-gray-300 flex-grow lg:w-32 relative z-10"></div>
               </div>
             </Reveal>
 
             <Reveal delay={0.2}>
-              <p className="text-gray-600 max-w-md text-lg border-l-2 border-gray-200 pl-4">
+              <p className="text-gray-600 max-w-md text-lg border-l-2 border-gray-200 pl-4 mt-6 md:mt-0">
                 Comprehensive technology solutions designed to scale with your
                 business ambition.
               </p>
@@ -208,7 +215,8 @@ const Home: React.FC = () => {
                   }`}
                 >
                   <Reveal delay={index * 0.1}>
-                    <div className="group relative h-[420px] bg-gray-900 overflow-hidden cursor-pointer border border-gray-200 hover:border-brand-indigo/50 transition-colors">
+                    <div className="group relative h-[450px] bg-gray-900 overflow-hidden cursor-pointer border border-gray-200 hover:border-brand-indigo/50 transition-colors">
+                      {/* Corner Accents */}
                       <div className="absolute top-0 left-0 z-20">
                         <div className="absolute top-0 left-0 w-16 h-[2px] bg-brand-indigo"></div>
                         <div className="absolute top-0 left-0 w-[2px] h-16 bg-brand-indigo"></div>
@@ -224,7 +232,7 @@ const Home: React.FC = () => {
                       <img
                         src={service.imageUrl}
                         alt={service.title}
-                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-60 group-hover:opacity-40"
+                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-40 lg:opacity-60 lg:group-hover:opacity-30"
                       />
 
                       <div className="absolute inset-0 p-8 flex flex-col justify-between relative z-10">
@@ -235,14 +243,15 @@ const Home: React.FC = () => {
                           <service.icon className="text-brand-indigo w-8 h-8" />
                         </div>
 
-                        <div className="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                        {/* Logic: Visible by default on mobile, Hidden until hover on Desktop */}
+                        <div className="transform translate-y-0 lg:translate-y-4 lg:group-hover:translate-y-0 transition-transform duration-300">
                           <h3 className="text-2xl font-bold text-white mb-4">
                             {service.title}
                           </h3>
-                          <p className="text-gray-300 text-sm leading-relaxed mb-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">
+                          <p className="text-gray-300 text-sm leading-relaxed mb-6 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300 lg:delay-100">
                             {service.description}
                           </p>
-                          <div className="flex items-center gap-2 text-brand-indigo font-bold text-xs uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-200">
+                          <div className="flex items-center gap-2 text-brand-indigo font-bold text-xs uppercase tracking-widest opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300 lg:delay-200">
                             <span>View Specs</span>
                             <ArrowRight size={14} />
                           </div>
@@ -257,15 +266,15 @@ const Home: React.FC = () => {
 
           {/* View All Button */}
           <div className="mt-12 flex justify-center">
-            <div className="relative group z-10">
-              <div className="absolute top-1/2 right-full w-24 h-px bg-gray-300 group-hover:w-32 transition-all duration-500"></div>
-              <div className="absolute top-1/2 left-full w-24 h-px bg-gray-300 group-hover:w-32 transition-all duration-500"></div>
-              <div className="absolute bottom-full left-1/2 w-px h-12 bg-gray-300 group-hover:h-16 transition-all duration-500"></div>
-              <div className="absolute top-full left-1/2 w-px h-12 bg-gray-300 group-hover:h-16 transition-all duration-500"></div>
+            <div className="relative group z-10 w-full md:w-auto">
+              <div className="hidden lg:block absolute top-1/2 right-full w-24 h-px bg-gray-300 group-hover:w-32 transition-all duration-500"></div>
+              <div className="hidden lg:block absolute top-1/2 left-full w-24 h-px bg-gray-300 group-hover:w-32 transition-all duration-500"></div>
+              <div className="absolute bottom-full left-1/2 w-px h-8 lg:h-12 bg-gray-300 group-hover:h-16 transition-all duration-500"></div>
+              <div className="absolute top-full left-1/2 w-px h-8 lg:h-12 bg-gray-300 group-hover:h-16 transition-all duration-500"></div>
 
               <Button
                 variant="outline"
-                className="rounded-none font-bold uppercase tracking-widest px-10 py-4 border-gray-900 text-gray-900 bg-white hover:bg-brand-indigo hover:text-white hover:border-brand-indigo transition-all relative z-10"
+                className="w-full md:w-auto rounded-none font-bold uppercase tracking-widest px-10 py-4 border-gray-900 text-gray-900 bg-white hover:bg-brand-indigo hover:text-white hover:border-brand-indigo transition-all relative z-10"
                 onClick={() => (window.location.hash = "#/services")}
               >
                 View All Capabilities
@@ -344,15 +353,14 @@ const Home: React.FC = () => {
         </Container>
       </section>
 
-
       {/* CTA Section */}
       <section className="py-24 bg-transparent border-t border-gray-200 relative z-10">
         <Container>
           <Reveal>
-            <div className="bg-white border-2 border-gray-100 p-12 lg:p-20 relative overflow-hidden shadow-sm hover:border-brand-indigo/30 transition-colors">
+            <div className="bg-white border-2 border-gray-100 p-8 lg:p-20 relative overflow-hidden shadow-sm hover:border-brand-indigo/30 transition-colors">
               <div className="absolute inset-0 bg-[linear-gradient(to_right,#f3f4f6_1px,transparent_1px),linear-gradient(to_bottom,#f3f4f6_1px,transparent_1px)] [background-size:2rem_2rem] opacity-50 pointer-events-none"></div>
 
-              <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-12">
+              <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-12">
                 <div className="max-w-2xl">
                   <div className="flex items-center gap-2 mb-4 text-brand-indigo">
                     <Server size={16} />
@@ -368,8 +376,8 @@ const Home: React.FC = () => {
                       </h2>
                       <div className="absolute -bottom-2 left-0 w-full h-1.5 bg-brand-indigo"></div>
                     </div>
-                    <div className="w-3 h-3 bg-brand-indigo mx-6 flex-shrink-0 relative z-10"></div>
-                    <div className="h-px bg-gray-300 w-24 relative z-10"></div>
+                    <div className="hidden lg:block w-3 h-3 bg-brand-indigo mx-6 flex-shrink-0 relative z-10"></div>
+                    <div className="hidden lg:block h-px bg-gray-300 w-24 relative z-10"></div>
                   </div>
 
                   <p className="text-lg text-gray-600 leading-relaxed">
@@ -377,10 +385,10 @@ const Home: React.FC = () => {
                     transformation journey today.
                   </p>
                 </div>
-                <div className="flex-shrink-0">
+                <div className="flex-shrink-0 w-full lg:w-auto">
                   <Button
                     size="lg"
-                    className="bg-brand-indigo text-white hover:bg-gray-900 border-none rounded-none px-12 py-5 font-bold tracking-widest uppercase transition-all shadow-lg"
+                    className="w-full lg:w-auto bg-brand-indigo text-white hover:bg-gray-900 border-none rounded-none px-12 py-5 font-bold tracking-widest uppercase transition-all shadow-lg"
                     onClick={() => (window.location.hash = "#/contact")}
                   >
                     Start Project
